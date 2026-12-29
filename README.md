@@ -14,6 +14,7 @@ Gerard earned a B.S. in Computer Science from California State University, Domin
 | [Solar Flare Prediction](projects/solar-flare.html) | 2026 CSUDH senior capstone. Python/PyTorch models using NASA SDO/SDOBenchmark imagery, active-region-disjoint and chronological evaluation, original sample-image panels, and results verified against [published experiment tables](https://github.com/Arpoaxis/solar-flare-pred/tree/main/reports/tables). [Source repository](https://github.com/Arpoaxis/solar-flare-pred). |
 | [Restaurant Booking & Operations](projects/restaurant-booking.html) | 2025 five-person Java/Servlets/JSP/SQLite team application. Verified individual contributions, four authentic local-application screenshots using fictional demonstration records, and candid implementation limitations. The team's source repository is already public, but is **not linked from the case study** pending an account/credential and history audit. |
 | [Google Cloud Dataproc Migration](projects/cloud-dataproc.html) | 2026 six-person academic project: PySpark preprocessing and driver-side TensorFlow/Keras training using Dataproc Serverless and a single-node cluster, with archived Serverless results and clearly stated evidence gaps. Not a continuously deployed service or a distributed neural-network training system. |
+| [Embedded Systems: PWM Servo & UART](projects/embedded-systems.html) | Fall 2026 EE 3450 labs on TI TM4C1294XL: register-level PWM SG90 servo control and UART0 host-PC transmission; original recorded demonstrations and explicit verification boundaries. |
 | [Watersports Rental Database](projects/watersports-database.html) | Five-person academic MySQL project. Four-table rental schema, example data, SQL reporting, and documented limitations of the original artifacts. |
 
 Team projects are credited to their teams; contributions are identified separately when supported by source or Git history.
@@ -34,6 +35,7 @@ projects/
   restaurant-booking.html             Java team application case study
   cloud-dataproc.html                 Cloud/data migration case study
   watersports-database.html           Relational database case study
+  embedded-systems.html              PWM and UART hardware case study
 assets/
   styles.css                          Shared styles and responsive behavior
   main.js                             Footer year and NASA media logic
@@ -42,6 +44,7 @@ assets/
   results-chronological.svg           Source-derived chronological chart
   screenshots/                        Four restaurant demonstration screenshots
   solar-samples/                      Two SDOBenchmark observation montages
+  ee3450/                             Servo/UART demo MP4s and recorded preview frames
 README.md                             This document
 TO_REVIEW_BEFORE_PUBLISHING.md        Ongoing verification and maintenance checklist
 ```
@@ -56,7 +59,7 @@ There is no installation or build process. For a quick review, open `index.html`
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/`. Check all four project links, assets and navigation on desktop and mobile widths. The NASA animation is requested from NASA's servers, so it may not appear offline or if the remote service is unavailable; the rest of the site is static.
+Then visit `http://localhost:8000/`. Check all five project links, video playback, assets and navigation on desktop and mobile widths. The NASA animation is requested from NASA's servers, so it may not appear offline or if the remote service is unavailable; the rest of the site is static.
 
 ## Publishing and maintenance
 
@@ -75,3 +78,7 @@ When using the local Windows checkout (`E:\arpoaxis.github.io`), check for uncom
 - **Embedded/avionics work:** Ongoing graduate labs and independent development are not portrayed as completed flight hardware or professional engineering experience.
 
 See [the ongoing maintenance checklist](TO_REVIEW_BEFORE_PUBLISHING.md) for remaining reviews and proposed improvements.
+
+## EE 3450 demonstration provenance
+
+The media under `assets/ee3450/` was supplied by Gerard in December 2026: a 12.6-second SG90 PWM-control hardware video (re-encoded to 960 × 540 H.264 for the website), a 5.9-second Termite UART terminal capture, and still frames extracted from the original recordings. The servo was powered from an external regulated 5 V source with common ground to the LaunchPad; no precise-angle metrology was performed. The UART video demonstrates **TX only**. Course-provided headers (`MyDefines.h`, `ez1294.h`) are not part of this website and complete final source is not claimed as downloadable here. All circuit work is educational and not flight-rated.

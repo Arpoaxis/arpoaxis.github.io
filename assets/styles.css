@@ -268,3 +268,20 @@
   .solar-nasa-window>.solar-nasa-poster{transition:none!important}
 }
 @media(max-width:700px){.featured-copy>p.source-media-credit{font-size:.73rem}.solar-nasa-preview .solar-preview-caption{gap:6px}}
+
+
+/* EE 3450 embedded systems project — authentic bench demos */
+.embedded-project{grid-template-columns:minmax(210px,260px) minmax(0,1fr);background:#e8eff1}
+.embedded-card-preview{position:relative;overflow:hidden;border-radius:9px;background:#192b36;align-self:stretch;min-height:175px}
+.embedded-card-preview img{display:block;width:100%;height:100%;min-height:175px;object-fit:cover}
+.embedded-card-preview span{position:absolute;bottom:0;left:0;right:0;padding:8px 11px;background:#0e1724cc;color:#d9f9f3;font-size:.62rem;font-weight:800;letter-spacing:.075em}
+.embedded-case .embedded-equation{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#e7f1f2;border:1px solid #d3e2e8;padding:21px;border-radius:10px;margin:24px 0;font-size:.9rem;color:#45616d}
+.embedded-case .embedded-equation strong{font-weight:800;color:#0f625c;text-align:right}
+.embedded-case .embedded-media{margin:24px 0 34px;padding:12px;background:white;border:1px solid #d8e5e9;border-radius:12px;box-shadow:0 5px 18px #0f243409}
+.embedded-case .embedded-media video{width:100%;height:auto;max-height:560px;object-fit:contain;display:block;background:#101a24;border-radius:7px}
+.embedded-case .embedded-uart-media video{max-width:520px;margin:auto}
+.embedded-case .embedded-media figcaption{font-size:.84rem;line-height:1.7;color:#57707d;padding:15px 6px 6px}
+.embedded-case .embedded-media figcaption strong{color:#2c4652}
+.embedded-case .case-content code{padding:2px 5px;border-radius:4px;background:#e6eff1}
+.embedded-case .case-content a:not(.button){color:#16796f;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.embedded-project{grid-template-columns:1fr}.embedded-card-preview{max-height:220px}.embedded-case .embedded-equation{grid-template-columns:1fr;gap:4px}.embedded-case .embedded-equation strong{text-align:left;margin-bottom:8px}}

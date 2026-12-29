@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1724">
+  <meta name="description" content="Gerard McCallion's EE 3450 embedded systems laboratory demonstrations: register-level TM4C1294XL C, PWM-driven SG90 servo and UART0 transmission to a PC.">
+  <title>Embedded Systems: PWM Servo &amp; UART | Gerard McCallion</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/main.js" defer></script>
+</head>
+<body class="case-study-page embedded-case">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap nav-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark">GM<span class="brand-dot">.</span></span><span>Gerard McCallion</span></a>
+  <nav class="primary-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#now">Now</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="header-github" href="https://github.com/Arpoaxis" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div></header>
+<main id="main">
+<section class="case-hero"><div class="wrap">
+  <a class="back-link" href="../index.html#work">← All projects</a>
+  <p class="kicker kicker-light">PROJECT 05 / EMBEDDED SYSTEMS</p>
+  <h1>Embedded Systems<br><em>PWM &amp; UART Labs</em></h1>
+  <p class="case-lede">Two tested TM4C1294XL laboratory implementations: hardware PWM control of an RC servo, and UART text transmission to a host PC. Register-level C, circuit setup, and documented bench verification.</p>
+  <div class="case-header-meta"><span>CSULA EE 3450 · FALL 2026</span><span>TM4C1294XL · C · KEIL µVISION</span></div>
+</div></section>
+<section class="section case-body"><div class="wrap case-layout">
+<aside class="case-aside"><p class="mini-label">PROJECT AT A GLANCE</p><dl>
+  <dt>Hardware</dt><dd>TI EK-TM4C1294XL LaunchPad (ARM Cortex-M4F)</dd>
+  <dt>Implementation</dt><dd>Register-level C with course-provided headers and support library</dd>
+  <dt>Lab 08</dt><dd>PWM0 generator 3 → PK4 / M0PWM6 → SG90 servo</dd>
+  <dt>Lab 09</dt><dd>UART0 → host PC serial terminal at 115200 baud</dd>
+  <dt>Verification</dt><dd>Hands-on button tests, serial terminal output, and original demonstration recordings</dd>
+</dl><p class="aside-note">Course-based laboratory work, not a deployed flight-control system. Source snippets describe supplied implementations; full final build files are being prepared for separate repository documentation.</p></aside>
+<div class="case-content">
+<h2>Engineering context</h2>
+<p>As part of <strong>EE 3450 — Embedded Systems Programming II</strong> at Cal State LA, I configured microcontroller peripherals and tested them against real hardware. These are targeted course experiments rather than a single integrated product. The two demonstrations below were independently recorded after bench testing.</p>
+<p>This page covers the <strong>official course Lab 08 (RC servo)</strong> and <strong>Lab 09 (UART)</strong>. Air Supply Lab labels its corresponding tutorials Lab 12 and Lab 13, respectively. Other completed course exercises will be added as their original source and demonstration evidence is reviewed.</p>
+
+<h2 id="servo">Lab 08 — PWM RC servo controller</h2>
+<p>I used the LaunchPad's <strong>hardware PWM peripheral</strong> to command an SG90 9 g servo. The servo received regulated 5 V from a separate supply, with a common ground to the LaunchPad. Two onboard pushbuttons changed the commanded pulse width; pressing both returned the servo to its nominal center position.</p>
+<div class="stat-strip" aria-label="Servo PWM configuration"><div><strong>50 Hz</strong><span>PWM signal</span></div><div><strong>20 ms</strong><span>Period</span></div><div><strong>1.5 ms</strong><span>Nominal center pulse</span></div></div>
+<div class="embedded-equation" aria-label="Servo PWM timer calculation">
+  <span>60 MHz system clock ÷ 32</span><strong>1.875 MHz PWM clock</strong><span>÷ 50 Hz</span><strong>37,500 timer counts per period</strong>
+</div>
+<p>In the recorded source, <code>PWM0</code> generator 3 produces <code>M0PWM6</code> on <code>PK4</code>. The nominal center compare register is <code>CMPA = 34687</code>, corresponding to approximately 2,813 high-pulse timer counts at the configured clock. Button logic updates the compare value in bounded increments; the apparent angular step is an <em>uncalibrated command estimate</em>, not a measured 5° movement.</p>
+<figure class="embedded-media">
+  <video controls preload="metadata" playsinline poster="../assets/ee3450/servo-preview.jpg" width="960" height="540" aria-label="Recorded TM4C1294XL launchpad servo control demonstration">
+    <source src="../assets/ee3450/servo-demo.mp4" type="video/mp4">Your browser does not support embedded MP4. <a href="../assets/ee3450/servo-demo.mp4">Open the servo recording</a>.
+  </video>
+  <figcaption><strong>Original bench demonstration · December 29, 2026.</strong> SG90 movement and LaunchPad button interaction are visible. Video compressed for the website; no audio.</figcaption>
+</figure>
+<div class="workflow-panel">
+<div class="workflow-step"><span class="workflow-index">01</span><div><h3>Initialize the center</h3><p>Configure 50 Hz PWM; issue the center pulse at startup.</p></div></div>
+<div class="workflow-step"><span class="workflow-index">02</span><div><h3>Control direction</h3><p>SW1 (PJ0) and SW2 (PJ1) adjust the PWM compare register in opposite directions; releasing a button retains the previous command.</p></div></div>
+<div class="workflow-step"><span class="workflow-index">03</span><div><h3>Center recovery</h3><p>Pressing SW1 and SW2 together restores the nominal center compare value. Each behavior was confirmed at the bench; the video is a visual demonstration, not calibrated position measurement.</p></div></div>
+</div>
+
+<h2 id="uart">Lab 09 — UART transmission to a host PC</h2>
+<p>In a separate experiment, I configured <strong>UART0 transmission</strong> from the LaunchPad to the Termite Windows serial terminal. The application repeatedly sent a labeled diagnostic string, and the recording shows consecutive, legible messages received on the host.</p>
+<div class="simple-table-wrap"><table><caption>UART configuration in the submitted implementation</caption><thead><tr><th scope="col">Parameter</th><th scope="col">Setting</th></tr></thead><tbody>
+<tr><th scope="row">System clock</th><td>48 MHz</td></tr>
+<tr><th scope="row">UART clock</th><td>6 MHz (system clock ÷ 8)</td></tr>
+<tr><th scope="row">Baud rate</th><td>115200; IBRD 52, FBRD 5</td></tr>
+<tr><th scope="row">Serial frame</th><td>8 data bits, no parity, 1 stop bit</td></tr>
+<tr><th scope="row">Pins</th><td>PA0 / PA1, UART0 alternate function</td></tr>
+<tr><th scope="row">Host evidence</th><td>Termite on COM3, repeated text output</td></tr>
+</tbody></table></div>
+<figure class="embedded-media embedded-uart-media">
+  <video controls preload="metadata" playsinline poster="../assets/ee3450/uart-preview.jpg" width="482" height="356" aria-label="UART0 transmit demonstration shown in Termite serial terminal">
+    <source src="../assets/ee3450/uart-demo.mp4" type="video/mp4">Your browser does not support embedded MP4. <a href="../assets/ee3450/uart-demo.mp4">Open the UART recording</a>.
+  </video>
+  <figcaption><strong>Original terminal capture · December 29, 2026.</strong> Several complete transmissions are visible. This demonstrates <em>transmit-to-PC only</em>; UART receive handling was not demonstrated.</figcaption>
+</figure>
+<p>Initially, an overly short delay caused the terminal to accumulate rapid output. For the demonstration, I slowed transmission to approximately one message per second and configured Termite's received-text history limit. The supplied source uses a polling loop that writes each character to the UART data register when the transmit FIFO is available.</p>
+
+<h2>What the tests establish — and what they do not</h2>
+<p>The servo demonstration supports functional peripheral control with physical button input, while the UART demonstration supports host receipt of a text stream at the specified serial configuration. These experiments provided experience with timer calculations, pin multiplexing, peripheral registers, external power wiring, and hardware/software debugging.</p>
+<p>They do <strong>not</strong> establish calibrated servo angular accuracy, UART bidirectional communication, interrupt-driven serial I/O, real-time performance guarantees, or flight-qualified reliability. Future independent STM32 avionics work is separate and remains in development.</p>
+<p class="case-gallery-note">Lab references: <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-12-pwm-rc-servo-controller.html" target="_blank" rel="noopener noreferrer">PWM RC servo controller (Air Supply Lab 12)</a> · <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-13-using-uart-to-communicate-with-host-pc.html" target="_blank" rel="noopener noreferrer">UART host-PC communication (Air Supply Lab 13)</a>. These are instructional sources, not claims of independent original circuit design.</p>
+</div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© <span data-year>2026</span> Gerard McCallion</span><span>Built with HTML, CSS &amp; JavaScript · Hosted with GitHub Pages</span></div></footer>
+</body></html>
