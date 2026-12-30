@@ -285,3 +285,7 @@
 .embedded-case .case-content code{padding:2px 5px;border-radius:4px;background:#e6eff1}
 .embedded-case .case-content a:not(.button){color:#16796f;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.embedded-project{grid-template-columns:1fr}.embedded-card-preview{max-height:220px}.embedded-case .embedded-equation{grid-template-columns:1fr;gap:4px}.embedded-case .embedded-equation strong{text-align:left;margin-bottom:8px}}
+
+/* Additional EE 3450 demonstration photographs and portrait phone recording */
+.embedded-case .embedded-still img{display:block;width:100%;height:auto;max-height:530px;object-fit:contain;background:#101a24;border-radius:7px}
+.embedded-case .embedded-portrait-media video{max-width:380px;max-height:560px;margin-inline:auto}

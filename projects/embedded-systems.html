@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1724">
-  <meta name="description" content="Gerard McCallion's EE 3450 embedded systems laboratory demonstrations: register-level TM4C1294XL C, PWM-driven SG90 servo and UART0 transmission to a PC.">
-  <title>Embedded Systems: PWM Servo &amp; UART | Gerard McCallion</title>
+  <meta name="description" content="Gerard McCallion’s EE 3450 TM4C1294XL embedded laboratory demonstrations: GPIO home control, stepper motor sequencing, SG90 PWM servo control, and UART host-PC transmission.">
+  <title>Embedded Systems Laboratory | Gerard McCallion</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/styles.css">
   <script src="../assets/main.js" defer></script>
@@ -21,22 +21,64 @@
 <section class="case-hero"><div class="wrap">
   <a class="back-link" href="../index.html#work">← All projects</a>
   <p class="kicker kicker-light">PROJECT 05 / EMBEDDED SYSTEMS</p>
-  <h1>Embedded Systems<br><em>PWM &amp; UART Labs</em></h1>
-  <p class="case-lede">Two tested TM4C1294XL laboratory implementations: hardware PWM control of an RC servo, and UART text transmission to a host PC. Register-level C, circuit setup, and documented bench verification.</p>
+  <h1>Embedded Systems<br><em>Laboratory Projects</em></h1>
+  <p class="case-lede">Register-level C on the TM4C1294XL LaunchPad: GPIO-driven home control, stepper-motor sequencing, hardware PWM servo positioning, and UART transmission. Four documented coursework experiments with original hardware photographs and recorded demonstrations.</p>
   <div class="case-header-meta"><span>CSULA EE 3450 · FALL 2026</span><span>TM4C1294XL · C · KEIL µVISION</span></div>
 </div></section>
 <section class="section case-body"><div class="wrap case-layout">
 <aside class="case-aside"><p class="mini-label">PROJECT AT A GLANCE</p><dl>
   <dt>Hardware</dt><dd>TI EK-TM4C1294XL LaunchPad (ARM Cortex-M4F)</dd>
   <dt>Implementation</dt><dd>Register-level C with course-provided headers and support library</dd>
+  <dt>Lab 02</dt><dd>GPIO pushbuttons, buzzer and LED control; software edge detection</dd>
+  <dt>Lab 06</dt><dd>PL0–PL3 stepper phases via ULN2003 driver</dd>
   <dt>Lab 08</dt><dd>PWM0 generator 3 → PK4 / M0PWM6 → SG90 servo</dd>
   <dt>Lab 09</dt><dd>UART0 → host PC serial terminal at 115200 baud</dd>
-  <dt>Verification</dt><dd>Hands-on button tests, serial terminal output, and original demonstration recordings</dd>
-</dl><p class="aside-note">Course-based laboratory work, not a deployed flight-control system. Source snippets describe supplied implementations; full final build files are being prepared for separate repository documentation.</p></aside>
+  <dt>Verification</dt><dd>Archived C source (Labs 02/06), physical bench tests, original student hardware photographs and video demonstrations</dd>
+</dl><p class="aside-note">Assigned academic labs, not a deployed or flight-qualified system. The original source for Labs 02 and 06 is archived in a separate private coursework repository; video and photographs are published here. Complete independently buildable firmware packages have not been established.</p></aside>
 <div class="case-content">
 <h2>Engineering context</h2>
-<p>As part of <strong>EE 3450 — Embedded Systems Programming II</strong> at Cal State LA, I configured microcontroller peripherals and tested them against real hardware. These are targeted course experiments rather than a single integrated product. The two demonstrations below were independently recorded after bench testing.</p>
-<p>This page covers the <strong>official course Lab 08 (RC servo)</strong> and <strong>Lab 09 (UART)</strong>. Air Supply Lab labels its corresponding tutorials Lab 12 and Lab 13, respectively. Other completed course exercises will be added as their original source and demonstration evidence is reviewed.</p>
+<p>As part of <strong>EE 3450 — Embedded Systems Programming II</strong> at Cal State LA, I configured microcontroller GPIO and peripheral registers and tested them against physical hardware. These are <strong>four distinct course experiments</strong>, not a single integrated product or an independent spacecraft system. The recordings were made during or after bench tests of the original coursework.</p>
+<p>The lab numbers here follow the <strong>official course assignment list</strong>: Lab 02 Home Control, Lab 06 Stepper Motor, Lab 08 RC Servo, and Lab 09 UART. The corresponding Air Supply Lab tutorials use different numbering (05, 10, 12, and 13). Other completed exercises remain outside this case study pending evidence review.</p>
+
+<h2 id="home-control">Lab 02 — GPIO home control</h2>
+<p>This experiment combined four external pushbuttons with a buzzer and two LEDs. I configured the <strong>TM4C1294XL GPIO registers</strong> for mixed active-high and active-low input circuits, and polled the switches to implement both continuous and toggle behavior.</p>
+<div class="simple-table-wrap"><table><caption>GPIO and input-event mapping from the archived C source</caption><thead><tr><th scope="col">Input</th><th scope="col">Behavior</th><th scope="col">Output</th></tr></thead><tbody>
+<tr><th scope="row">SW1 · PE1</th><td>Buzzer active while pressed</td><td>PD0</td></tr>
+<tr><th scope="row">SW2 · PE2</th><td>Toggle on rising edge</td><td>LED1 · PD1</td></tr>
+<tr><th scope="row">SW3 · PB2</th><td>Toggle on falling edge</td><td>LED2 · PD2</td></tr>
+<tr><th scope="row">SW4 · PB3</th><td>Toggle on falling edge</td><td>LED2 · PD2</td></tr>
+</tbody></table></div>
+<p>To detect a press transition, the software preserved the previous button state and compared it against the current GPIO reading. The main loop used a software busy-wait delay of approximately 20 ms; that is <strong>not</strong> a characterized debounce implementation, and interrupt-driven input handling was not demonstrated.</p>
+<figure class="embedded-media embedded-still">
+  <img src="../assets/ee3450/home-control-preview.jpg" alt="Original home-control laboratory hardware photograph: connected TI LaunchPad and breadboard with pushbuttons, LEDs and buzzer on a brown wooden desk." width="1024" height="768" loading="lazy">
+  <figcaption><strong>Original hardware photograph.</strong> TI LaunchPad, breadboard, buttons, LEDs and buzzer. The setup is a course laboratory circuit, not a production controller.</figcaption>
+</figure>
+<figure class="embedded-media embedded-portrait-media">
+  <video controls preload="metadata" playsinline poster="../assets/ee3450/home-control-preview.jpg" width="480" height="854" aria-label="Recorded EE 3450 home control demonstration of pushbuttons and GPIO-controlled buzzer and LEDs">
+    <source src="../assets/ee3450/home-control-demo.mp4" type="video/mp4">Your browser does not support MP4 playback. <a href="../assets/ee3450/home-control-demo.mp4">Open the Home Control video</a>.
+  </video>
+  <figcaption><strong>Original home-control demonstration · November 1, 2026.</strong> Student-recorded pushbutton interaction; silent H.264 copy optimized for the website. The recording provides functional visual evidence rather than measured switch timing.</figcaption>
+</figure>
+
+<h2 id="stepper">Lab 06 — Stepper motor interface</h2>
+<p>This experiment drove a <strong>28BYJ-48 geared stepper motor</strong> through a <strong>ULN2003 driver board</strong>. Four GPIO outputs on <code>PL0–PL3</code> selected the coil drive pattern, while onboard active-low buttons <code>PJ0</code> and <code>PJ1</code> triggered clockwise and counterclockwise motion.</p>
+<div class="embedded-equation" aria-label="Stepper motor configuration">
+  <span>Phase sequence</span><strong><code>0x03 → 0x06 → 0x0C → 0x09</code></strong>
+  <span>SW1 · PJ0</span><strong>85 steps · ≈15° clockwise</strong>
+  <span>SW2 · PJ1</span><strong>340 steps · ≈60° counterclockwise</strong>
+</div>
+<p>The original source advances through the four-pattern table, wrapping the sequence index so motion can continue between commands. Button transitions are recognized as <strong>falling edges</strong>, preventing a held button from continuously restarting the command. The reported angles are <strong>approximate calculated targets</strong> based on geared-motor step counts, not independently measured shaft positions.</p>
+<p><strong>Debugging example:</strong> the ULN2003 indicator LEDs showed a phase sequence even while the motor remained stationary. Investigation revealed an incorrect wiring connection; after correcting it, the motor responded to button commands. The fault history is based on my lab notes and observations, not an instrumented root-cause report.</p>
+<figure class="embedded-media embedded-still">
+  <img src="../assets/ee3450/stepper-preview.jpg" alt="Actual stepper motor demonstration with TM4C1294XL LaunchPad, ULN2003 driver, external power module and 28BYJ-48 stepper motor." width="960" height="540" loading="lazy">
+  <figcaption><strong>Original demonstration frame.</strong> LaunchPad, driver board, power connection and stepper motor.</figcaption>
+</figure>
+<figure class="embedded-media">
+  <video controls preload="metadata" playsinline poster="../assets/ee3450/stepper-preview.jpg" width="960" height="540" aria-label="Recorded EE 3450 stepper motor driver and switch-controlled motion demonstration">
+    <source src="../assets/ee3450/stepper-demo.mp4" type="video/mp4">Your browser does not support MP4 playback. <a href="../assets/ee3450/stepper-demo.mp4">Open the Stepper Motor video</a>.
+  </video>
+  <figcaption><strong>Original stepper demonstration · November 7, 2026.</strong> Motion with the board and ULN2003 driver visible. Website-optimized silent H.264; exact angle and motor speed were not calibrated.</figcaption>
+</figure>
 
 <h2 id="servo">Lab 08 — PWM RC servo controller</h2>
 <p>I used the LaunchPad's <strong>hardware PWM peripheral</strong> to command an SG90 9 g servo. The servo received regulated 5 V from a separate supply, with a common ground to the LaunchPad. Two onboard pushbuttons changed the commanded pulse width; pressing both returned the servo to its nominal center position.</p>
@@ -76,9 +118,9 @@
 <p>Initially, an overly short delay caused the terminal to accumulate rapid output. For the demonstration, I slowed transmission to approximately one message per second and configured Termite's received-text history limit. The supplied source uses a polling loop that writes each character to the UART data register when the transmit FIFO is available.</p>
 
 <h2>What the tests establish — and what they do not</h2>
-<p>The servo demonstration supports functional peripheral control with physical button input, while the UART demonstration supports host receipt of a text stream at the specified serial configuration. These experiments provided experience with timer calculations, pin multiplexing, peripheral registers, external power wiring, and hardware/software debugging.</p>
-<p>They do <strong>not</strong> establish calibrated servo angular accuracy, UART bidirectional communication, interrupt-driven serial I/O, real-time performance guarantees, or flight-qualified reliability. Future independent STM32 avionics work is separate and remains in development.</p>
-<p class="case-gallery-note">Lab references: <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-12-pwm-rc-servo-controller.html" target="_blank" rel="noopener noreferrer">PWM RC servo controller (Air Supply Lab 12)</a> · <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-13-using-uart-to-communicate-with-host-pc.html" target="_blank" rel="noopener noreferrer">UART host-PC communication (Air Supply Lab 13)</a>. These are instructional sources, not claims of independent original circuit design.</p>
+<p>The Home Control experiment demonstrates GPIO polling and state-based switch logic; the Stepper experiment demonstrates phase sequencing, motor-driver wiring and hardware troubleshooting. The Servo experiment demonstrates peripheral PWM and switch-controlled positioning, while the UART experiment demonstrates receipt of a text stream at the host PC. Together they provided practice with register-level C, state transitions, timer calculations, pin multiplexing, and hardware/software debugging.</p>
+<p>These recordings do <strong>not</strong> establish independent firmware reproducibility, calibrated motor or servo angles, validated debounce timing, UART bidirectional communication, interrupt-driven serial I/O, hard real-time performance guarantees, or flight-qualified reliability. My separate STM32 avionics/telemetry work remains in development.</p>
+<p class="case-gallery-note">Lab references: <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-05-home-control-system.html" target="_blank" rel="noopener noreferrer">Home Control (Air Supply Lab 05)</a> · <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-10-stepper-motor-interface.html" target="_blank" rel="noopener noreferrer">Stepper Motor (Air Supply Lab 10)</a> · <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-12-pwm-rc-servo-controller.html" target="_blank" rel="noopener noreferrer">PWM RC servo controller (Air Supply Lab 12)</a> · <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-13-using-uart-to-communicate-with-host-pc.html" target="_blank" rel="noopener noreferrer">UART host-PC communication (Air Supply Lab 13)</a>. These are instructional sources, not claims of independent original circuit design.</p>
 </div></div></section>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><span>© <span data-year>2026</span> Gerard McCallion</span><span>Built with HTML, CSS &amp; JavaScript · Hosted with GitHub Pages</span></div></footer>
