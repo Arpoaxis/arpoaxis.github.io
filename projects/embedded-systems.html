@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1724">
-  <meta name="description" content="Gerard McCallion’s EE 3450 TM4C1294XL embedded laboratory demonstrations: GPIO home control, multiplexed seven-segment timer, stepper motor sequencing, SG90 PWM servo control, and UART host-PC transmission.">
+  <meta name="description" content="Gerard McCallion’s EE 3450 TM4C1294XL embedded laboratory demonstrations: GPIO home control, multiplexed seven-segment timer, matrix keypad/LCD input, stepper motor sequencing, SG90 PWM servo control, and UART host-PC transmission.">
   <title>Embedded Systems Laboratory | Gerard McCallion</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/styles.css">
@@ -22,7 +22,7 @@
   <a class="back-link" href="../index.html#work">← All projects</a>
   <p class="kicker kicker-light">PROJECT 05 / EMBEDDED SYSTEMS</p>
   <h1>Embedded Systems<br><em>Laboratory Projects</em></h1>
-  <p class="case-lede">Register-level C on the TM4C1294XL LaunchPad: GPIO-driven home control, a multiplexed four-digit timer, stepper-motor sequencing, hardware PWM servo positioning, and UART transmission. Five documented coursework experiments with original hardware photographs and recorded demonstrations.</p>
+  <p class="case-lede">Register-level C on the TM4C1294XL LaunchPad: GPIO-driven home control, a multiplexed four-digit timer, keypad/LCD interfacing, stepper-motor sequencing, hardware PWM servo positioning, and UART transmission. Six documented coursework experiments with original hardware photographs and recorded demonstrations.</p>
   <div class="case-header-meta"><span>CSULA EE 3450 · FALL 2026</span><span>TM4C1294XL · C · KEIL µVISION</span></div>
 </div></section>
 <section class="section case-body"><div class="wrap case-layout">
@@ -31,15 +31,16 @@
   <dt>Implementation</dt><dd>Register-level C with course-provided headers and support library</dd>
   <dt>Lab 02</dt><dd>GPIO pushbuttons, buzzer and LED control; software edge detection</dd>
   <dt>Lab 03</dt><dd>Four-digit seven-segment multiplexed MM:SS timer</dd>
+  <dt>Lab 05</dt><dd>4×4 matrix keypad scanning and character LCD output</dd>
   <dt>Lab 06</dt><dd>PL0–PL3 stepper phases via ULN2003 driver</dd>
   <dt>Lab 08</dt><dd>PWM0 generator 3 → PK4 / M0PWM6 → SG90 servo</dd>
   <dt>Lab 09</dt><dd>UART0 → host PC serial terminal at 115200 baud</dd>
-  <dt>Verification</dt><dd>Reviewed archived C source (Labs 02/03/06), physical bench tests, original student hardware photographs and video demonstrations</dd>
-</dl><p class="aside-note">Assigned academic labs, not a deployed or flight-qualified system. Original source for Labs 02 and 06 is archived in a private coursework repository; Lab 03 source was inspected from an earlier upload. The videos and photographs are published here. Complete independently buildable firmware packages have not been established.</p></aside>
+  <dt>Verification</dt><dd>Reviewed archived C source (Labs 02/03/05/06), physical bench tests, original student hardware photographs and video demonstrations</dd>
+</dl><p class="aside-note">Assigned academic labs, not a deployed or flight-qualified system. Original source for Labs 02 and 06 is archived in a private coursework repository; Lab 03 and Lab 05 source files were inspected from earlier uploads. The videos and photographs are published here. Complete independently buildable firmware packages have not been established.</p></aside>
 <div class="case-content">
 <h2>Engineering context</h2>
-<p>As part of <strong>EE 3450 — Embedded Systems Programming II</strong> at Cal State LA, I configured microcontroller GPIO and peripheral registers and tested them against physical hardware. These are <strong>five distinct course experiments</strong>, not a single integrated product or an independent spacecraft system. The recordings were made during or after bench tests of the original coursework.</p>
-<p>The lab numbers here follow the <strong>official course assignment list</strong>: Lab 02 Home Control, Lab 03 Four-Digit Seven-Segment Display, Lab 06 Stepper Motor, Lab 08 RC Servo, and Lab 09 UART. The corresponding Air Supply Lab tutorials use different numbering for other projects (Home Control 05, Stepper 10, Servo 12 and UART 13). Other completed exercises remain outside this case study pending evidence review.</p>
+<p>As part of <strong>EE 3450 — Embedded Systems Programming II</strong> at Cal State LA, I configured microcontroller GPIO and peripheral registers and tested them against physical hardware. These are <strong>six distinct course experiments</strong>, not a single integrated product or an independent spacecraft system. The recordings were made during or after bench tests of the original coursework.</p>
+<p>The lab numbers here follow the <strong>official course assignment list</strong>: Lab 02 Home Control, Lab 03 Four-Digit Seven-Segment Display, Lab 05 Matrix Keypad, Lab 06 Stepper Motor, Lab 08 RC Servo, and Lab 09 UART. The corresponding Air Supply Lab tutorials use different numbering for other projects (Home Control 05, Stepper 10, Servo 12 and UART 13). Other completed exercises remain outside this case study pending evidence review.</p>
 
 <h2 id="home-control">Lab 02 — GPIO home control</h2>
 <p>This experiment combined four external pushbuttons with a buzzer and two LEDs. I configured the <strong>TM4C1294XL GPIO registers</strong> for mixed active-high and active-low input circuits, and polled the switches to implement both continuous and toggle behavior.</p>
@@ -81,6 +82,29 @@
   </video>
   <figcaption><strong>Original 13-second lab demonstration.</strong> Compressed H.264 copy of the uploaded physical-hardware recording, not calibrated timer testing.</figcaption>
 </figure>
+
+<h2 id="keypad">Lab 05 — Matrix keypad and LCD interface</h2>
+<p>In this laboratory I interfaced a <strong>4×4 matrix keypad</strong> with a character LCD through the TM4C1294XL LaunchPad. The C application polls the keypad, determines which row and column are active, maps the combination through a 4×4 character table, and displays a numeric accumulator on the LCD.</p>
+<div class="simple-table-wrap"><table><caption>Keypad and display configuration from the archived source</caption><thead><tr><th scope="col">Interface</th><th scope="col">GPIO mapping / behavior</th></tr></thead><tbody>
+<tr><th scope="row">Rows R1–R4</th><td>PF3, PG0, PL4, PL5 · open-drain outputs</td></tr>
+<tr><th scope="row">Columns C1–C4</th><td>PL0–PL3 · inputs with pull-ups</td></tr>
+<tr><th scope="row">LCD control</th><td>RS PA6 · RW PM4 · EN PD7</td></tr>
+<tr><th scope="row">LCD data</th><td>PE0–PE3 · 4-bit data connection</td></tr>
+<tr><th scope="row">Number keys</th><td>Append decimal digit to the displayed accumulator</td></tr>
+<tr><th scope="row"><code>*</code> and <code>#</code></th><td>Multiply accumulator by 100; clear accumulator and LCD, respectively</td></tr>
+</tbody></table></div>
+<p>The <code>ReadKeypad()</code> routine first drives the four row outputs high, then pulls one row low at a time. After a brief settling delay, it reads the four column inputs and returns the mapped key. A saved previous-key value suppresses repeated reports from an unchanged scan; this is a basic state check, <strong>not a characterized mechanical debounce algorithm</strong>. The main loop waits using <code>ezDelay(100)</code> and refreshes the LCD text.</p>
+<figure class="embedded-media embedded-still">
+  <img src="../assets/ee3450/keypad-hardware.jpg" width="810" height="1080" loading="lazy" alt="Original lab photograph on a brown tabletop showing the 4x4 matrix keypad, TI TM4C1294XL LaunchPad, wired breadboard, and green character LCD.">
+  <figcaption><strong>Original hardware photograph · October 30, 2026.</strong> Matrix keypad, LaunchPad, external circuitry and LCD connected on the workbench.</figcaption>
+</figure>
+<figure class="embedded-media embedded-portrait-media">
+  <video controls preload="metadata" playsinline poster="../assets/ee3450/keypad-preview.jpg" width="480" height="854" aria-label="EE3450 matrix keypad demonstration with button presses changing LCD numeric output">
+    <source src="../assets/ee3450/keypad-demo.mp4" type="video/mp4">Your browser does not support MP4. <a href="../assets/ee3450/keypad-demo.mp4">Open the keypad demonstration</a>.
+  </video>
+  <figcaption><strong>Original student recording · October 30, 2026.</strong> Presses on the keypad and numeric LCD output are visible. The compressed video does not establish timing, key-bounce performance, or comprehensive tests of every key.</figcaption>
+</figure>
+<p><strong>Implementation limits:</strong> the source defines A–D in the lookup table but does not assign them a numeric-accumulator action. It uses a 16-bit accumulator without explicit overflow handling. No interrupt-driven scanning or fully independent firmware rebuild was verified; the application relies on course-provided LCD helper functions and device headers.</p>
 
 <h2 id="stepper">Lab 06 — Stepper motor interface</h2>
 <p>This experiment drove a <strong>28BYJ-48 geared stepper motor</strong> through a <strong>ULN2003 driver board</strong>. Four GPIO outputs on <code>PL0–PL3</code> selected the coil drive pattern, while onboard active-low buttons <code>PJ0</code> and <code>PJ1</code> triggered clockwise and counterclockwise motion.</p>
@@ -140,8 +164,8 @@
 <p>Initially, an overly short delay caused the terminal to accumulate rapid output. For the demonstration, I slowed transmission to approximately one message per second and configured Termite's received-text history limit. The supplied source uses a polling loop that writes each character to the UART data register when the transmit FIFO is available.</p>
 
 <h2>What the tests establish — and what they do not</h2>
-<p>The Home Control experiment demonstrates GPIO polling and state-based switch logic; the Seven-Segment experiment demonstrates display multiplexing and software-counter timing; the Stepper experiment demonstrates phase sequencing, motor-driver wiring and hardware troubleshooting. The Servo experiment demonstrates peripheral PWM and switch-controlled positioning, while the UART experiment demonstrates receipt of a text stream at the host PC. Together they provided practice with register-level C, state transitions, timer calculations, pin multiplexing, and hardware/software debugging.</p>
-<p>These recordings do <strong>not</strong> establish independent firmware reproducibility, calibrated motor or servo angles, validated debounce timing, calibrated display-timer accuracy, UART bidirectional communication, interrupt-driven serial I/O, hard real-time performance guarantees, or flight-qualified reliability. My separate STM32 avionics/telemetry work remains in development.</p>
+<p>The Home Control experiment demonstrates GPIO polling and state-based switch logic; the Seven-Segment experiment demonstrates display multiplexing and software-counter timing; the Matrix Keypad experiment demonstrates row/column scanning and an LCD interface; the Stepper experiment demonstrates phase sequencing, motor-driver wiring and hardware troubleshooting. The Servo experiment demonstrates peripheral PWM and switch-controlled positioning, while the UART experiment demonstrates receipt of a text stream at the host PC. Together they provided practice with register-level C, state transitions, timer calculations, pin multiplexing, and hardware/software debugging.</p>
+<p>These recordings do <strong>not</strong> establish independent firmware reproducibility, calibrated motor or servo angles, validated keypad debounce behavior, verified arithmetic overflow handling, validated display-timer accuracy, UART bidirectional communication, interrupt-driven serial I/O, hard real-time performance guarantees, or flight-qualified reliability. My separate STM32 avionics/telemetry work remains in development.</p>
 <p class="case-gallery-note">Lab references: <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-05-home-control-system.html" target="_blank" rel="noopener noreferrer">Home Control (Air Supply Lab 05)</a> · <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-10-stepper-motor-interface.html" target="_blank" rel="noopener noreferrer">Stepper Motor (Air Supply Lab 10)</a> · <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-12-pwm-rc-servo-controller.html" target="_blank" rel="noopener noreferrer">PWM RC servo controller (Air Supply Lab 12)</a> · <a href="https://www.airsupplylab.com/ti-tiva-series-lab/lab_tiva_c/ee3450_tiva-lab-13-using-uart-to-communicate-with-host-pc.html" target="_blank" rel="noopener noreferrer">UART host-PC communication (Air Supply Lab 13)</a>. These are instructional sources, not claims of independent original circuit design.</p>
 </div></div></section>
 </main>

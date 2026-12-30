@@ -14,7 +14,7 @@ Gerard earned a B.S. in Computer Science from California State University, Domin
 | [Solar Flare Prediction](projects/solar-flare.html) | 2026 CSUDH senior capstone. Python/PyTorch models using NASA SDO/SDOBenchmark imagery, active-region-disjoint and chronological evaluation, original sample-image panels, and results verified against [published experiment tables](https://github.com/Arpoaxis/solar-flare-pred/tree/main/reports/tables). [Source repository](https://github.com/Arpoaxis/solar-flare-pred). |
 | [Restaurant Booking & Operations](projects/restaurant-booking.html) | 2025 five-person Java/Servlets/JSP/SQLite team application. Verified individual contributions, four authentic local-application screenshots using fictional demonstration records, and candid implementation limitations. The team's source repository is already public, but is **not linked from the case study** pending an account/credential and history audit. |
 | [Google Cloud Dataproc Migration](projects/cloud-dataproc.html) | 2026 six-person academic project: PySpark preprocessing and driver-side TensorFlow/Keras training using Dataproc Serverless and a single-node cluster, with archived Serverless results and clearly stated evidence gaps. Not a continuously deployed service or a distributed neural-network training system. |
-| [Embedded Systems Laboratory](projects/embedded-systems.html) | Fall 2026 EE 3450 labs on TI TM4C1294XL: GPIO Home Control (official Lab 02), four-digit multiplexed timer (Lab 03), ULN2003 stepper interface (Lab 06), SG90 PWM servo (Lab 08), and UART0 host-PC transmit (Lab 09). Original photographs and four recorded demonstrations with explicit verification boundaries. |
+| [Embedded Systems Laboratory](projects/embedded-systems.html) | Fall 2026 EE 3450 labs on TI TM4C1294XL: GPIO Home Control (official Lab 02), four-digit multiplexed timer (Lab 03), matrix keypad and LCD (Lab 05), ULN2003 stepper interface (Lab 06), SG90 PWM servo (Lab 08), and UART0 host-PC transmit (Lab 09). Original photographs and six recorded demonstrations with explicit verification boundaries. |
 | [Watersports Rental Database](projects/watersports-database.html) | Five-person academic MySQL project. Four-table rental schema, example data, SQL reporting, and documented limitations of the original artifacts. |
 
 Team projects are credited to their teams; contributions are identified separately when supported by source or Git history.
@@ -35,7 +35,7 @@ projects/
   restaurant-booking.html             Java team application case study
   cloud-dataproc.html                 Cloud/data migration case study
   watersports-database.html           Relational database case study
-  embedded-systems.html              GPIO, seven-segment display, stepper motor, PWM servo and UART labs
+  embedded-systems.html              GPIO, seven-segment, matrix keypad/LCD, stepper motor, PWM servo and UART labs
 assets/
   styles.css                          Shared styles and responsive behavior
   main.js                             Footer year and NASA media logic
@@ -44,7 +44,7 @@ assets/
   results-chronological.svg           Source-derived chronological chart
   screenshots/                        Four restaurant demonstration screenshots
   solar-samples/                      Two SDOBenchmark observation montages
-  ee3450/                             GPIO, seven-segment, stepper, servo and UART demo videos / previews
+  ee3450/                             GPIO, seven-segment, keypad, stepper, servo and UART demo videos / previews
 README.md                             This document
 TO_REVIEW_BEFORE_PUBLISHING.md        Ongoing verification and maintenance checklist
 ```
@@ -81,8 +81,12 @@ See [the ongoing maintenance checklist](TO_REVIEW_BEFORE_PUBLISHING.md) for rema
 
 ## EE 3450 demonstration provenance
 
-The media under `assets/ee3450/` includes four original student recordings and hardware preview images: a Home Control video (Nov 1, 2026; approx. 12.7 s, web copy 480 × 854), a Stepper Motor video (Nov 7, 2026; 11 s, web copy 960 × 540), a SG90 PWM servo video (Dec 29, 2026; approx. 12.6 s, optimized 960 × 540), and a Termite UART terminal capture (Dec 29, 2026; approx. 5.9 s). All website videos are H.264 MP4 copies, without audio. The Home Control and Stepper source was previously archived and reviewed in the separate **private** `csula-ee3450-embedded-systems` repository, whose directory names use Air Supply Lab numbering (05 and 10); the official course numbers are **02** and **06**, respectively. The original hardware photographs and stepper still come from the student archive, and the newer servo/UART previews are extracted from the original recordings. No precise motor-angle metrology or timing calibration was performed; the UART video demonstrates **TX only**. Course-provided headers (`TM4C1294NCPDT.h`, `MyDefines.h`, `ez1294.h`) are not republished here. Complete independent firmware builds are not claimed. All circuit work is educational and not flight-rated.
+The media under `assets/ee3450/` includes six original student recordings and hardware preview images. Lab 05 adds an October 30, 2026 matrix-keypad/LCD demonstration (~7.7 s compressed to ~288 KB) and original hardware photo. Existing assets also include: a Home Control video (Nov 1, 2026; approx. 12.7 s, web copy 480 × 854), a Stepper Motor video (Nov 7, 2026; 11 s, web copy 960 × 540), a SG90 PWM servo video (Dec 29, 2026; approx. 12.6 s, optimized 960 × 540), and a Termite UART terminal capture (Dec 29, 2026; approx. 5.9 s). All website videos are H.264 MP4 copies, without audio. The Home Control and Stepper source was previously archived and reviewed in the separate **private** `csula-ee3450-embedded-systems` repository, whose directory names use Air Supply Lab numbering (05 and 10); the official course numbers are **02** and **06**, respectively. The original hardware photographs and stepper still come from the student archive, and the newer servo/UART previews are extracted from the original recordings. No precise motor-angle metrology or timing calibration was performed; the UART video demonstrates **TX only**. Course-provided headers (`TM4C1294NCPDT.h`, `MyDefines.h`, `ez1294.h`) are not republished here. Complete independent firmware builds are not claimed. All circuit work is educational and not flight-rated.
 
 ### Lab 03 — Four-digit display source and media
 
 The official EE 3450 Lab 03 source (`main(3).c`) and original media (`4023.jpg`–`4026.jpg`, `4027.mp4`) were reviewed from earlier conversation uploads. The source uses a segment lookup table and software-scanned display; timer seconds are incremented from software loop counters built around a busy-wait `DelayMs(5)`. **No measured timer accuracy** or hardware-timer-based timekeeping is claimed. The site serves a ~13-second compressed MP4 and an extracted poster frame. The original source file has not been published as a standalone reproducible firmware package in this website repository.
+
+### Lab 05 — Matrix keypad and LCD evidence
+
+The original `main(2).c` was reviewed from the earlier EE 3450 upload, alongside `20261030_103937.jpg`, `20261030_103945.jpg`, `20261030_103951.jpg` and two videos (`20261030_104957.mp4` and `20261030_105019.mp4`). The case study includes one compressed demonstration video plus an original hardware photograph. The code scans four open-drain row outputs against four pull-up column inputs, uses a 4×4 key lookup table, and updates a character LCD using course helper functions. Numeric keys append to a `uint16_t` accumulator; `*` multiplies by 100, `#` clears. The A–D keys have no assigned action in the numeric accumulator. Key transitions are compared against the prior read, but no independently verified debounce timing or overflow handling is claimed. This is educational source and recorded bench evidence, not a reproducible standalone firmware distribution.
